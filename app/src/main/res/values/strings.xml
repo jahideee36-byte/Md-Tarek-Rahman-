@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Assim M/L High</string>
+    <string name="settings_title">Display &amp; Device Settings</string>
+    <string name="settings_subtitle">PC &amp; Mobile Resolution, Size &amp; Layout</string>
+    <string name="device_profile_label">Active Device Mode</string>
+    <string name="pc_settings_title">PC Settings</string>
+    <string name="mobile_settings_title">Mobile Settings</string>
+    <string name="screen_size_title">Screen Size / Aspect Ratio</string>
+    <string name="resolution_quality_title">Resolution &amp; Quality</string>
+    <string name="help_title">Help &amp; Support</string>
+    <string name="help_tarek_name">Tarek</string>
+    <string name="help_tarek_greeting">Ami Tarek, apnake ki help korte pari?</string>
+    <string name="school_bangla_name">আছিম বহুমূখী উচ্চ বিদ্যালয়</string>
+    <string name="school_welcome_2027">Happy New Year 2027 • Welcome to Assim M/L High School</string>
+    <string name="school_eiin_mpo">EIIN: 111393 • MPO: 4007091301</string>
+    <string name="school_address">Assim, Fulbaria, Mymensingh</string>
+    <string name="school_headmaster">Md. Abdur Rezzak (মোঃ আব্দুর রেজ্জাক)</string>
+    <string name="school_phone">01731038694</string>
+    <string name="school_email">s111393ahs@gmail.com</string>
+    <string name="e_services_title">ই-সেবা (E-Services)</string>
+    <string name="online_admission_title">অনলাইন ভর্তি ফরম (Online Admission)</string>
+    <string name="important_links_title">গুরুত্বপূর্ণ লিঙ্ক (Important Links)</string>
+    <string name="emergency_hotline_title">জরুরী হটলাইন (Emergency Hotline)</string>
+    <string name="portal_login_title">School Portal Login</string>
+    <string name="half_yearly_annual_title">অর্ধ-বার্ষিক/বার্ষিক মূল্যায়ন</string>
+    <string name="school_marquee_notice">আছিম বহুমূখী উচ্চ বিদ্যালয়ের ওয়েবসাইটে আপনাকে স্বাগতম | Welcome to the Assim ML High School\'s Website.</string>
+    <string name="school_motto">শিক্ষাই আলো (Education is Light)</string>
+    <string name="school_estd">স্থাপিতঃ ১৯৪৭ ইং (Estd. 1947)</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Assim M/L High School",
+  "description": "Comprehensive high school management system for Assim M/L High School to track student attendance, grades, report cards, and class records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
