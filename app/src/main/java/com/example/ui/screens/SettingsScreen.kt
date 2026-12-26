@@ -53,6 +53,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -856,6 +857,7 @@ private fun HelpSupportSettingCard(
                         painter = painterResource(id = R.drawable.tarek_help_avatar),
                         contentDescription = "Tarek Help Desk",
                         contentScale = ContentScale.Crop,
+                        alignment = BiasAlignment(0.6f, -0.15f),
                         modifier = Modifier
                             .size(56.dp)
                             .clip(CircleShape)

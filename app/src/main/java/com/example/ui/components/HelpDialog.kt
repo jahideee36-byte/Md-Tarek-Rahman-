@@ -24,7 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.Login
 import androidx.compose.material.icons.filled.AssignmentTurnedIn
-import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Computer
 import androidx.compose.material.icons.filled.Grade
@@ -39,6 +39,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -48,10 +50,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -93,9 +97,11 @@ fun HelpCenterDialog(
     onNavigateToTab: (AppTab) -> Unit,
     onOpenEvaluation: () -> Unit = {},
     onOpenAdmission: () -> Unit = {},
-    onOpenLogin: () -> Unit = {}
+    onOpenLogin: () -> Unit = {},
+    onStatusMessage: (String) -> Unit = {}
 ) {
     var searchQuery by remember { mutableStateOf("") }
+    var activeTab by remember { mutableIntStateOf(0) } // 0 = Topics, 1 = ChatGPT / AI
 
     val topics = remember(helpSettings.showBilingualHints) {
         listOf(
@@ -319,6 +325,7 @@ fun HelpCenterDialog(
                                         painter = painterResource(id = R.drawable.tarek_help_avatar),
                                         contentDescription = "Tarek Help Desk Avatar",
                                         contentScale = ContentScale.Crop,
+                                        alignment = BiasAlignment(0.6f, -0.15f),
                                         modifier = Modifier
                                             .size(72.dp)
                                             .clip(CircleShape)
@@ -374,38 +381,105 @@ fun HelpCenterDialog(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
-                // Filter Topics Search Field
-                OutlinedTextField(
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    placeholder = { Text("Search help topics...") },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Default.Search,
-                            contentDescription = "Search Help",
-                            tint = SchoolNavyPrimary
-                        )
-                    },
-                    singleLine = true,
-                    shape = RoundedCornerShape(10.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("help_search_input")
-                )
+                // Mode Switcher: Help Topics vs ChatGPT / AI
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    FilterChip(
+                        selected = activeTab == 0,
+                        onClick = { activeTab = 0 },
+                        label = {
+                            Text(
+                                text = stringResource(R.string.help_tab_topics),
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 12.sp
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.SupportAgent,
+                                contentDescription = "Help Topics",
+                                modifier = Modifier.size(16.dp)
+                            )
+                        },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = SchoolNavyPrimary,
+                            selectedLabelColor = Color.White,
+                            selectedLeadingIconColor = SchoolGold
+                        ),
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("help_tab_topics_chip")
+                    )
+
+                    FilterChip(
+                        selected = activeTab == 1,
+                        onClick = { activeTab = 1 },
+                        label = {
+                            Text(
+                                text = stringResource(R.string.help_tab_chatgpt),
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 12.sp
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.AutoAwesome,
+                                contentDescription = "ChatGPT AI",
+                                modifier = Modifier.size(16.dp)
+                            )
+                        },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = SchoolNavyPrimary,
+                            selectedLabelColor = Color.White,
+                            selectedLeadingIconColor = SchoolGold
+                        ),
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("help_tab_chatgpt_chip")
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // Help Topics List
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f, fill = false),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    contentPadding = PaddingValues(vertical = 4.dp)
-                ) {
-                    if (filteredTopics.isEmpty()) {
+                if (activeTab == 1) {
+                    HelpAiChatSection(
+                        onStatusMessage = onStatusMessage
+                    )
+                } else {
+                    // Filter Topics Search Field
+                    OutlinedTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        placeholder = { Text("Search help topics...") },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.Search,
+                                contentDescription = "Search Help",
+                                tint = SchoolNavyPrimary
+                            )
+                        },
+                        singleLine = true,
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("help_search_input")
+                    )
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    // Help Topics List
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f, fill = false),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        contentPadding = PaddingValues(vertical = 4.dp)
+                    ) {
+                        if (filteredTopics.isEmpty()) {
                         item {
                             Box(
                                 modifier = Modifier
@@ -495,6 +569,7 @@ fun HelpCenterDialog(
                             }
                         }
                     }
+                }
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))

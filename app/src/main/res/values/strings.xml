@@ -26,4 +26,10 @@
     <string name="school_marquee_notice">আছিম বহুমূখী উচ্চ বিদ্যালয়ের ওয়েবসাইটে আপনাকে স্বাগতম | Welcome to the Assim ML High School\'s Website.</string>
     <string name="school_motto">শিক্ষাই আলো (Education is Light)</string>
     <string name="school_estd">স্থাপিতঃ ১৯৪৭ ইং (Estd. 1947)</string>
+    <string name="help_tab_topics">Help Topics</string>
+    <string name="help_tab_chatgpt">ChatGPT / AI</string>
+    <string name="help_open_chatgpt_btn">Open ChatGPT</string>
+    <string name="help_ai_input_hint">Ask Tarek AI or ChatGPT...</string>
+    <string name="help_ai_firebase_notice">Sample Mode: Live Gemini AI chat requires enabling Firebase. Tap Open ChatGPT to visit chatgpt.com directly.</string>
+    <string name="help_ai_welcome_sample">[Sample Response] Ami Tarek! Ask me about Class Routine 6–10, Attendance, অর্ধ-বার্ষিক/বার্ষিক মূল্যায়ন, Online Admission, or School Hotlines.</string>
 </resources>

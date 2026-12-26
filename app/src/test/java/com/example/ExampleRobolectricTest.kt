@@ -58,6 +58,8 @@ class ExampleRobolectricTest {
     )
     assertEquals("শিক্ষাই আলো (Education is Light)", context.getString(R.string.school_motto))
     assertEquals("স্থাপিতঃ ১৯৪৭ ইং (Estd. 1947)", context.getString(R.string.school_estd))
+    assertEquals("ChatGPT / AI", context.getString(R.string.help_tab_chatgpt))
+    assertEquals("Open ChatGPT", context.getString(R.string.help_open_chatgpt_btn))
   }
 
   @Test

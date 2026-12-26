@@ -287,7 +287,8 @@ fun SchoolMainApp(
             onNavigateToTab = { tab -> viewModel.setTab(tab) },
             onOpenEvaluation = { viewModel.openHalfYearlyAnnualEvaluation() },
             onOpenAdmission = { viewModel.openOnlineAdmissionDialog() },
-            onOpenLogin = { viewModel.openLoginDialog() }
+            onOpenLogin = { viewModel.openLoginDialog() },
+            onStatusMessage = { msg -> viewModel.showMessage(msg) }
         )
     }
 
